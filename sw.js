@@ -1,10 +1,11 @@
-const CACHE="filefit-v2";
+const CACHE="filefit-v2-ocr1";
 const FILES=[
   "./document-tools.js",
   "./office.js",
   "./pptx-template.js",
   "./qr.js",
   "./studio.js",
+  "./ocr-tool.js",
   "./",
   "./app.js",
   "./assets/icon-192.png",
@@ -206,4 +207,4 @@ const FILES=[
 ];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("filefit-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request).then(async r=>{if(r)return r;const response=await fetch(e.request);if(response.ok&&new URL(e.request.url).pathname.includes("/ocr/")){const c=await caches.open(CACHE);await c.put(e.request,response.clone());}return response;}));});
