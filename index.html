@@ -12,13 +12,21 @@
   <script defer src="vendor/pdf-lib.js"></script>
   <script defer src="engine.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="document-tools.js"></script>
+  <script defer src="pptx-template.js"></script>
+  <script defer src="office.js"></script>
+  <script defer src="qr.js"></script>
+  <script defer src="ocr-tool.js"></script>
+  <script defer src="studio.js"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="./"><img src="assets/icon-192.png" alt=""> FileFit</a><span class="privacy"><i></i> Files stay on your device</span><button id="install" hidden>Install app</button></header>
+<header class="top"><a class="brand" href="./"><img src="assets/icon-192.png" alt=""> FileFit</a><nav class="topnav"><a href="#all">All tools</a><a href="#image">Images</a><a href="#pdf">PDF editor</a></nav><span class="privacy"><i></i> Files stay on your device</span><button id="theme" aria-label="Toggle color theme">Theme</button><button id="install" hidden>Install app</button></header>
 <main>
-  <section class="intro"><p class="eyebrow">YOUR EVERYDAY DOCUMENT TOOLKIT</p><h1>Make your files fit.</h1><p>Prepare photos, signatures and PDFs for forms, applications and everyday sharing.</p></section>
-  <nav class="tabs" aria-label="Tools"><button data-tab="image" aria-pressed="true">Image tools</button><button data-tab="pdf" aria-pressed="false">PDF tools</button></nav>
-  <section id="image" class="workspace">
+  <section class="intro" hidden><p class="eyebrow">YOUR EVERYDAY DOCUMENT TOOLKIT</p><h1>Make your files fit.</h1><p>Prepare photos, signatures and PDFs for forms, applications and everyday sharing.</p></section>
+  <nav class="tabs" hidden aria-label="Tools"><button data-tab="image" aria-pressed="true">Image tools</button><button data-tab="pdf" aria-pressed="false">PDF tools</button></nav>
+  <section id="directory"><div class="directory-head"><div><h1>Document tools</h1><p>Work with your files directly, without sending them anywhere.</p></div><input id="toolSearch" type="search" placeholder="Find a tool…" aria-label="Search tools"></div><div id="categories" class="categories"></div><div id="toolDirectory"></div></section>
+  <section id="studio" hidden></section>
+  <section id="image" class="workspace" hidden>
     <div class="panel">
       <h2>Image editor</h2>
       <label class="drop" for="images"><span>＋</span><b>Choose images</b><small>JPG, PNG, WebP · multiple files</small></label>
@@ -45,7 +53,7 @@
     </div>
     <div class="panel results"><h2>PDF results</h2><p id="pdfStatus" class="status" role="status">Choose a PDF to begin.</p><div id="pdfResults"></div></div>
   </section>
-  <footer>FileFit · No accounts, no uploads, no external processing.</footer>
+  <footer>FileFit · Developed by Abhay Kumar Mishra · Local processing</footer>
 </main>
 </body>
 </html>
