@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12342e">
+  <meta name="description" content="Resize images, compress photos and organize PDF files locally.">
+  <title>FileFit — Document toolkit</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/pdf-lib.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="assets/icon-192.png" alt=""> FileFit</a><span class="privacy"><i></i> Files stay on your device</span><button id="install" hidden>Install app</button></header>
+<main>
+  <section class="intro"><p class="eyebrow">YOUR EVERYDAY DOCUMENT TOOLKIT</p><h1>Make your files fit.</h1><p>Prepare photos, signatures and PDFs for forms, applications and everyday sharing.</p></section>
+  <nav class="tabs" aria-label="Tools"><button data-tab="image" aria-pressed="true">Image tools</button><button data-tab="pdf" aria-pressed="false">PDF tools</button></nav>
+  <section id="image" class="workspace">
+    <div class="panel">
+      <h2>Image editor</h2>
+      <label class="drop" for="images"><span>＋</span><b>Choose images</b><small>JPG, PNG, WebP · multiple files</small></label>
+      <input id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr">
+      <div id="imageFiles" class="filelist"></div>
+      <label>Quick size<select id="preset"><option value="">Custom / original</option><option value="413,531">Photo — 35 × 45 mm at 300 DPI</option><option value="300,300">Square — 300 × 300 px</option><option value="300,100">Signature — 300 × 100 px</option><option value="600,800">Portrait — 600 × 800 px</option></select></label>
+      <div class="pair"><label>Width (px)<input id="width" type="number" min="1" max="6000" placeholder="Original"></label><label>Height (px)<input id="height" type="number" min="1" max="6000" placeholder="Original"></label></div>
+      <div class="pair"><label>Resize mode<select id="mode"><option value="cover">Crop to fill</option><option value="contain">Fit with padding</option><option value="stretch">Stretch</option></select></label><label>Format<select id="format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label></div>
+      <div class="pair"><label>Crop horizontal<select id="focusX"><option value=".5">Center</option><option value="0">Left</option><option value="1">Right</option></select></label><label>Crop vertical<select id="focusY"><option value=".5">Center</option><option value="0">Top</option><option value="1">Bottom</option></select></label></div>
+      <label>Quality <output id="qualityLabel">85%</output><input type="range" id="quality" min="5" max="100" value="85"></label>
+      <label>Maximum file size (KB, optional)<input id="target" type="number" min="1" max="30000" placeholder="e.g. 100"></label>
+      <label class="check"><input id="shrink" type="checkbox"> Allow smaller dimensions if needed to meet size</label>
+      <button id="process" class="primary" disabled>Process images</button>
+      <button id="makePdf" class="secondary" disabled>Convert selected images to PDF (A4)</button>
+    </div>
+    <div class="panel results"><div class="heading"><h2>Results</h2><button id="imageZip" disabled>Download ZIP</button></div><p id="imageStatus" class="status" role="status">Choose images to begin.</p><div id="imageResults"></div></div>
+  </section>
+  <section id="pdf" class="workspace" hidden>
+    <div class="panel"><h2>PDF editor</h2><label class="drop" for="pdfs"><span>＋</span><b>Choose PDF documents</b><small>Multiple PDFs supported</small></label><input type="file" id="pdfs" accept="application/pdf,.pdf" multiple class="sr">
+      <div id="pdfFiles" class="filelist"></div><p class="hint">Enter pages in the order you want, e.g. 3,1,5-7. Blank selects every page. Move documents to change their order.</p>
+      <button class="primary" id="merge" disabled>Save selected pages as PDF</button><button class="secondary" id="split" disabled>Split pages into ZIP</button>
+      <div class="pair"><label>Image format<select id="pdfFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select></label><label>Resolution<select id="dpi"><option value="96">96 DPI</option><option value="150" selected>150 DPI</option><option value="200">200 DPI</option><option value="300">300 DPI</option></select></label></div>
+      <button class="secondary" id="renderPdf" disabled>Convert pages to images (ZIP)</button>
+    </div>
+    <div class="panel results"><h2>PDF results</h2><p id="pdfStatus" class="status" role="status">Choose a PDF to begin.</p><div id="pdfResults"></div></div>
+  </section>
+  <footer>FileFit · No accounts, no uploads, no external processing.</footer>
+</main>
+</body>
+</html>
