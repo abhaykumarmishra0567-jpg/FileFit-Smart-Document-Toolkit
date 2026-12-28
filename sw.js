@@ -1,5 +1,10 @@
-const CACHE="filefit-v1";
+const CACHE="filefit-v2";
 const FILES=[
+  "./document-tools.js",
+  "./office.js",
+  "./pptx-template.js",
+  "./qr.js",
+  "./studio.js",
   "./",
   "./app.js",
   "./assets/icon-192.png",
