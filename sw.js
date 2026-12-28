@@ -1,4 +1,4 @@
-const CACHE="filefit-v2-ocr1";
+const CACHE="filefit-v2-ocr2";
 const FILES=[
   "./document-tools.js",
   "./office.js",
